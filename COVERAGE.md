@@ -42,7 +42,7 @@ Status key: **Drafted** = substantive lesson content is present; **Interactive**
 | Tools/agent, error, human handoff | Agent workflow map | Implemented |
 | Evaluation and revision | Evaluation flow map | Implemented |
 | Before/after comparison | Each lesson displays weak and improved examples side by side with annotations | Implemented |
-| Interactive diagrams for topics | All 90 lessons contain a lesson-specific interactive five-stage map: meaning → when it helps → example → failure modes → test; selecting a stage animates progress and reveals that lesson’s own content; motion is disabled for reduced-motion preferences | Implemented |
+| Interactive diagrams for topics | All 90 lessons contain a lesson-specific interactive five-stage map: meaning → when it helps → example → failure modes → test; selecting a stage animates progress and reveals that lesson’s own content; all 90 lessons also have distinct authored practice notes; mobile layout retains directional connectors; motion is disabled for reduced-motion preferences | Implemented |
 | Quizzes/scenario exercises/find issue | Per-lesson practice and self-check; formative scenario quiz with explanation | Implemented |
 | Prompt practice/rubric | Lesson practice, self-check rubric, capstone review criteria | Implemented |
 | Capstone | Task, source, output, test fields; rubric and change log | Implemented |
@@ -55,6 +55,6 @@ Status key: **Drafted** = substantive lesson content is present; **Interactive**
 ## D. Delivery review and limitations
 
 - Reviewed content for distinctions between prompt chaining and chain-of-thought, limitations of self-checking, model-dependent parameter names, source verification, and non-guarantee language.
-- The broad safety, multimodal, and task-pattern topics have fewer individual lessons than foundations and techniques. Expand them with domain-specific test sets before using as specialized professional training.
+- The broad safety, multimodal, and task-pattern topics have fewer individual lessons than foundations and techniques. Each lesson now pairs its concise concept summary with a distinct authored practice note, worked weak/strong examples, limitations, and an exercise; expand domain-specific test sets before using this as specialized professional training.
 - Platform comparisons are intentionally not claimed as universal. Linked OpenAI docs are examples of current platform-specific behavior; check their current contents when deploying against another platform.
 - Run a local visual and keyboard review at desktop/mobile sizes and with JavaScript disabled before public launch. This build includes responsive/focus/reduced-motion styles; display-browser testing remains to be completed.

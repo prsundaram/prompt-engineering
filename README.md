@@ -17,14 +17,15 @@ Then open `http://localhost:8000`. The JavaScript uses browser APIs for clipboar
 - `index.html` — semantic page frame, prompt builder, flowchart region, reference desk, and primary references.
 - `styles.css` — editorial visual system, responsive layout, keyboard focus, and reduced-motion support.
 - `app.js` — modular curriculum data and interactions (search, path filters, lessons, practice, quiz, progress, glossary, prompt builder, and flow maps).
+- `lesson-content.mjs` — 90 individually authored practice notes that deepen each lesson.
 - `COVERAGE.md` — curriculum coverage audit and implementation status.
 - `scripts/build-fallback.mjs` — generates the static 90-lesson `<noscript>` catalog from lesson data.
 
 ## Curriculum organization
 
-The lesson catalog is organized by learning path in `app.js`. Each lesson is registered with a path, definition, use rationale, weak example, improved example, exercise, limitation/tradeoff, and a related concept. The shared lesson renderer gives every entry the same readable practice structure. Add or revise lessons with `add(path, title, definition, why, weak, strong, exercise, tradeoff, related)`, using an existing path key or adding a path to the `paths` list. For platform behavior, cite a current official document and identify it as platform-specific.
+The lesson catalog is organized by learning path in `app.js`. Each lesson is registered with a path, definition, use rationale, weak example, improved example, exercise, limitation/tradeoff, and a related concept. The shared lesson renderer gives every entry the same readable practice structure. Add or revise lessons with `add(path, title, definition, why, weak, strong, exercise, tradeoff, related)`, using an existing path key or adding a path to the `paths` list. Add a distinct entry to `teachingNotes` in `lesson-content.mjs` for every new title. The fallback generator checks that none are missing. For platform behavior, cite a current official document and identify it as platform-specific.
 
-Each lesson includes an interactive, topic-specific concept map. The six workflow maps have selectable stages plus previous/next controls, animated progress, and text equivalents. Lesson maps reveal topic-specific content with motion that respects the reduced-motion setting. The P–R–O–M–P–T builder is a client-side aid; it does not send data. Completion state is stored in the browser's local storage. The quiz is formative rather than a certification. Capstone work remains on the page and is not uploaded.
+Each lesson includes an interactive, topic-specific concept map and a dedicated authored practice note. The six workflow maps have selectable stages plus previous/next controls, animated progress, mobile-visible directional connectors, and text equivalents. Lesson maps reveal topic-specific content with motion that respects the reduced-motion setting. The P–R–O–M–P–T builder is a client-side aid; it does not send data. Completion state is stored in the browser's local storage. The quiz is formative rather than a certification. Capstone work remains on the page and is not uploaded.
 
 ## Adding and revising content
 
