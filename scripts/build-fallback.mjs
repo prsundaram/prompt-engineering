@@ -4,10 +4,12 @@ import { readFile, writeFile } from 'node:fs/promises';
 // data section to produce a static, readable catalog for browsers with JS disabled.
 const source = await readFile(new URL('../app.js', import.meta.url), 'utf8');
 const { teachingNotes } = await import('../lesson-content.mjs');
-const dataSection = source.split('const flows=')[0].replace(/^import[^\n]*\n/, '');
-const lessons = new Function('teachingNotes', `${dataSection}\nreturn lessons;`)(teachingNotes);
-for (const lesson of lessons) lesson.depth = teachingNotes[lesson.title];
+const { diagramFor } = await import('../topic-diagrams.mjs');
+const dataSection = source.split('const flows=')[0].replace(/^import[^\n]*\n/gm, '');
+const lessons = new Function('teachingNotes', 'diagramFor', `${dataSection}\nreturn lessons;`)(teachingNotes, diagramFor);
+for (const lesson of lessons) { lesson.depth = teachingNotes[lesson.title]; lesson.diagram = diagramFor(lesson); }
 if (lessons.some((lesson) => !lesson.depth)) throw new Error('A lesson is missing its authored notes.');
+if (lessons.some((lesson) => !lesson.diagram || lesson.diagram.stages.length !== 4)) throw new Error('A lesson is missing its topic diagram.');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[c]));
@@ -26,7 +28,7 @@ for (const [path, name] of pathNames) {
   const entries = groups.get(path) || [];
   if (!entries.length) continue;
   body += `<section id="fallback-${esc(path)}"><h2>${esc(name)}</h2>`;
-  for (const l of entries) body += `<article><h3>${esc(l.title)}</h3><p><b>What it is:</b> ${esc(l.definition)}</p><p><b>Why and when it matters:</b> ${esc(l.why)}</p><p><b>In practice:</b> ${esc(l.depth)}</p><div class="fallback-examples"><p><b>Weak:</b> ${esc(l.weak)}</p><p><b>Stronger:</b> ${esc(l.strong)}</p></div><p><b>Tradeoffs and failure cases:</b> ${esc(l.tradeoff)}</p><p><b>Practice:</b> ${esc(l.exercise)}</p><p><b>Related:</b> ${esc(l.related)}</p></article>`;
+  for (const l of entries) body += `<article><h3>${esc(l.title)}</h3><p><b>What it is:</b> ${esc(l.definition)}</p><p><b>Why and when it matters:</b> ${esc(l.why)}</p><p><b>In practice:</b> ${esc(l.depth)}</p><details><summary>Diagram text equivalent: ${esc(l.diagram.title)}</summary><ol>${l.diagram.stages.map((stage) => `<li><b>${esc(stage.label)}:</b> ${esc(stage.detail)}</li>`).join('')}</ol></details><div class="fallback-examples"><p><b>Weak:</b> ${esc(l.weak)}</p><p><b>Stronger:</b> ${esc(l.strong)}</p></div><p><b>Tradeoffs and failure cases:</b> ${esc(l.tradeoff)}</p><p><b>Practice:</b> ${esc(l.exercise)}</p><p><b>Related:</b> ${esc(l.related)}</p></article>`;
   body += '</section>';
 }
 body += '<h2>Quick-start and reference</h2><p>State the task and audience; provide relevant context; specify format and acceptance criteria; mark untrusted data and fallback behavior; try normal, edge, and adversarial cases; revise based on observed failures. Check cited evidence and source dates. Keep sensitive data to a minimum and use qualified human review for high-impact decisions.</p></section>';
