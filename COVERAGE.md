@@ -35,13 +35,14 @@ Status key: **Drafted** = substantive lesson content is present; **Interactive**
 | Requirement | Implementation | Status |
 |---|---|---|
 | P–R–O–M–P–T builder and copyable output | Six live text fields, assembled draft, copy/clear, no network submission | Implemented |
-| Prompt design flowchart | Six flow maps render a readable text equivalent | Implemented |
+| Prompt design flowchart | Six workflow maps have selectable stages, previous/next controls, live step descriptions, and a readable text equivalent | Implemented |
 | Choose zero/one/few-shot | Decision map with test/holdout guidance | Implemented |
 | Direct vs decomposition/chaining | Decision map | Implemented |
 | Document Q&A/RAG | Retrieval workflow map | Implemented |
 | Tools/agent, error, human handoff | Agent workflow map | Implemented |
 | Evaluation and revision | Evaluation flow map | Implemented |
 | Before/after comparison | Each lesson displays weak and improved examples side by side with annotations | Implemented |
+| Interactive diagrams for topics | All 90 lessons contain a lesson-specific interactive five-stage map: meaning → when it helps → example → failure modes → test; selecting a stage reveals that lesson’s own content | Implemented |
 | Quizzes/scenario exercises/find issue | Per-lesson practice and self-check; formative scenario quiz with explanation | Implemented |
 | Prompt practice/rubric | Lesson practice, self-check rubric, capstone review criteria | Implemented |
 | Capstone | Task, source, output, test fields; rubric and change log | Implemented |

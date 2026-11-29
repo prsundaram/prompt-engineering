@@ -1,4 +1,4 @@
-# Prompt Engineering — Field Notes
+# Prompt Engineering: Interactive Textbook
 
 A responsive, dependency-light interactive textbook that teaches prompt design, evaluation, and production practice. It runs as a static site; no account or build step is required.
 
@@ -24,7 +24,7 @@ Then open `http://localhost:8000`. The JavaScript uses browser APIs for clipboar
 
 The lesson catalog is organized by learning path in `app.js`. Each lesson is registered with a path, definition, use rationale, weak example, improved example, exercise, limitation/tradeoff, and a related concept. The shared lesson renderer gives every entry the same readable practice structure. Add or revise lessons with `add(path, title, definition, why, weak, strong, exercise, tradeoff, related)`, using an existing path key or adding a path to the `paths` list. For platform behavior, cite a current official document and identify it as platform-specific.
 
-The P–R–O–M–P–T builder is a client-side aid; it does not send data. Completion state is stored in the browser's local storage. The quiz is formative rather than a certification. Capstone work remains on the page and is not uploaded.
+Each lesson includes an interactive, topic-specific concept map. The six workflow maps have selectable stages plus previous/next controls and text equivalents. The P–R–O–M–P–T builder is a client-side aid; it does not send data. Completion state is stored in the browser's local storage. The quiz is formative rather than a certification. Capstone work remains on the page and is not uploaded.
 
 ## Adding and revising content
 
