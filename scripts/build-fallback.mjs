@@ -4,9 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 // data section to produce a static, readable catalog for browsers with JS disabled.
 const source = await readFile(new URL('../app.js', import.meta.url), 'utf8');
 const dataSection = source.split('const flows=')[0];
-const latePatterns = source.slice(source.indexOf("add('patterns','Business writing:"), source.indexOf('function addCapstone'));
-const capstoneAndQuiz = source.slice(source.indexOf("add('framework','Three complete P–R–O–M–P–T prompts"), source.indexOf('// Global search also filters'));
-const lessons = new Function(`${dataSection}\n${latePatterns}\n${capstoneAndQuiz}\nreturn lessons;`)();
+const lessons = new Function(`${dataSection}\nreturn lessons;`)();
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[c]));
