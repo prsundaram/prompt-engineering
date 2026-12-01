@@ -37,3 +37,8 @@ Every lesson is a guided chapter with an annotated weak/strong example, a four-p
 5. For model or platform behavior, verify current primary documentation and date or label the claim as model-dependent.
 6. Run `node scripts/build-fallback.mjs` after editing lesson data to refresh the full static catalog.
 7. Check the page at mobile and desktop widths, keyboard-only navigation, reduced-motion preference, and with JavaScript disabled.
+
+
+### Author profile
+
+The About the Author section is maintained in `index.html`; its responsive styling is in `styles.css`. The portrait is stored at `assets/prasanna-sundaram.jpg`. Update the biography only from verified author-provided material, and keep private contact details out of this public site.
